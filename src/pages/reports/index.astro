@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { categories, reportSummary, reportTitle } from '../../lib/reports';
+
+const reports = await getCollection('reports');
+
+const groups = categories.map((cat) => {
+  const items = reports
+    .filter((r) => r.id.startsWith(cat.slug + '/'))
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((entry) => {
+      const body = entry.body ?? '';
+      const slug = entry.id.split('/').pop()!;
+      return {
+        href: `/reports/${cat.slug}/${slug}/`,
+        title: reportTitle(body, entry.id),
+        summary: reportSummary(body),
+      };
+    });
+  return { ...cat, items };
+}).filter((g) => g.items.length > 0);
+---
+
+<Base title="Отчёты" description="Технические отчёты об уязвимостях веб-приложений: SQL Injection, XSS, CTF-машины.">
+  <div class="prompt-line muted" style="font-family: var(--mono); color: var(--accent);">$ ls reports/</div>
+  <h1>Отчёты</h1>
+  <p class="lead">
+    Технические отчёты об уязвимостях, найденных в разрешённых учебных
+    лабораторных средах. Выберите категорию или откройте нужный отчёт.
+  </p>
+
+  {groups.map((group) => (
+    <section>
+      <h2>
+        <a href={`/reports/${group.slug}/`}>{group.title}</a>
+      </h2>
+      <p class="muted">{group.description}</p>
+      {group.items.map((item) => (
+        <div class="list-item">
+          <a href={item.href}>{item.title}</a>
+          <p>{item.summary}</p>
+        </div>
+      ))}
+    </section>
+  ))}
+</Base>

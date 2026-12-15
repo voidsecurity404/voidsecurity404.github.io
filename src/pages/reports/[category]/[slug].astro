@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { categories, findCategory, reportSummary, reportTitle } from '../../../lib/reports';
+
+export async function getStaticPaths() {
+  const reports = await getCollection('reports');
+  return reports.map((entry) => {
+    const [category, slug] = entry.id.split('/');
+    return {
+      params: { category, slug },
+      props: { entry },
+    };
+  });
+}
+
+const { entry } = Astro.props;
+const category = findCategory(entry.id.split('/')[0]) ?? categories[0];
+const body = entry.body ?? '';
+const title = reportTitle(body, entry.id);
+const description = reportSummary(body);
+const { Content } = await render(entry);
+---
+
+<Base title={title} description={description}>
+  <div class="crumbs">
+    <a href="/">Главная</a> / <a href="/reports/">Отчёты</a> /
+    <a href={`/reports/${category.slug}/`}>{category.title}</a>
+  </div>
+  <span class="tag">{category.title}</span>
+  <h1>{title}</h1>
+
+  <article class="report-body">
+    <Content />
+  </article>
+
+  <p style="margin-top: 32px;">
+    <a class="btn" href={`/reports/${category.slug}/`}>← Все отчёты категории</a>
+  </p>
+</Base>

@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Портфолио web-пентеста: отчёты об уязвимостях, найденных в учебных лабораторных средах.' } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (prefix: string) =>
+  prefix === '/' ? path === '/' : path.startsWith(prefix);
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title === 'Главная' ? title : `${title} — voidsecurity404`}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="/">
+          <span class="prompt">$</span> voidsecurity404
+        </a>
+        <nav class="main-nav">
+          <a href="/" class:list={{ active: isActive('/') }}>Главная</a>
+          <a href="/about/" class:list={{ active: isActive('/about') }}>Обо мне</a>
+          <a href="/reports/" class:list={{ active: isActive('/reports') }}>Отчёты</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span>voidsecurity404 · web pentest portfolio</span>
+        <span>
+          <a href="https://github.com/voidsecurity404" target="_blank" rel="noopener">GitHub</a>
+          ·
+          <a href="https://github.com/voidsecurity404/voidsecurity404.github.io" target="_blank" rel="noopener">Исходный код</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { categories } from '../lib/reports';
+
+const reports = await getCollection('reports');
+const countByCategory = (slug: string) =>
+  reports.filter((r) => r.id.startsWith(slug + '/')).length;
+const categoryCount = categories.filter((c) => countByCategory(c.slug) > 0).length;
+---
+
+<Base title="Главная">
+  <section class="hero">
+    <div class="prompt-line">$ whoami</div>
+    <h1>Web Pentest Portfolio</h1>
+    <p class="lead">
+      Коллекция технических отчётов об уязвимостях веб-приложений, найденных
+      в разрешённых учебных лабораторных средах. Каждый отчёт описывает
+      уязвимость, шаги эксплуатации, воздействие и меры защиты.
+    </p>
+    <div class="btn-row">
+      <a class="btn primary" href="/reports/">Смотреть отчёты →</a>
+      <a class="btn" href="/about/">Обо мне</a>
+    </div>
+  </section>
+
+  <div class="stat-row">
+    <div class="stat">
+      <div class="num">{reports.length}</div>
+      <div class="label">отчётов</div>
+    </div>
+    <div class="stat">
+      <div class="num">{categoryCount}</div>
+      <div class="label">категории уязвимостей</div>
+    </div>
+    <div class="stat">
+      <div class="num">100%</div>
+      <div class="label">в разрешённых лабораториях</div>
+    </div>
+  </div>
+
+  <h2>Категории</h2>
+  <div class="cards">
+    {categories.map((cat) => (
+      <a class="card" href={`/reports/${cat.slug}/`}>
+        <div class="card-title">{cat.title}</div>
+        <p class="card-desc">{cat.description}</p>
+        <div class="card-meta">{countByCategory(cat.slug)} отчётов</div>
+      </a>
+    ))}
+  </div>
+</Base>

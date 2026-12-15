@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Обо мне">
+  <div class="prompt-line muted" style="font-family: var(--mono); color: var(--accent);">$ whoami</div>
+  <h1>Обо мне</h1>
+  <p class="lead">
+    Web-пентестер и CTF-игрок. Изучаю безопасность веб-приложений и документирую
+    найденные уязвимости в виде технических отчётов.
+  </p>
+
+  <h2>Навыки</h2>
+  <ul class="clean">
+    <li>SQL Injection: обход аутентификации, UNION-based атаки, перечисление структуры БД (PostgreSQL, MSSQL, Oracle)</li>
+    <li>XSS: reflected, stored и DOM-based (HTML-контекст, атрибуты, JavaScript-строки, sink-функции)</li>
+    <li>CTF-машины: разведка, эксплуатация веб-уязвимостей, повышение привилегий до root</li>
+  </ul>
+
+  <h2>Инструменты</h2>
+  <p class="muted">Инструменты, применённые в отчётах:</p>
+  <ul class="clean">
+    <li><strong>Nmap</strong> — разведка сети и сервисов</li>
+    <li><strong>Burp Suite</strong> — перехват, анализ и модификация HTTP-трафика</li>
+    <li><strong>sqlmap</strong> — автоматизированное обнаружение и эксплуатация SQL injection</li>
+    <li><strong>WPScan</strong> — сканирование уязвимостей WordPress</li>
+  </ul>
+
+  <h2>Методология</h2>
+  <ul class="clean">
+    <li><strong>Recon</strong> — определение открытых портов, сервисов и их версий</li>
+    <li><strong>Enumeration</strong> — изучение структуры веб-приложения, форм и точек входа</li>
+    <li><strong>Exploitation</strong> — практическое подтверждение уязвимости (proof of concept)</li>
+    <li><strong>Impact</strong> — анализ реального риска, который создаёт уязвимость</li>
+    <li><strong>Remediation</strong> — конкретные рекомендации по устранению</li>
+  </ul>
+
+  <h2>Контакты</h2>
+  <ul class="clean">
+    <li>GitHub: <a href="https://github.com/voidsecurity404" target="_blank" rel="noopener">github.com/voidsecurity404</a></li>
+  </ul>
+</Base>
