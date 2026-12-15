@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import ReportCard from '../../../components/ReportCard.astro';
 import { categories, reportSummary, reportTitle } from '../../../lib/reports';
 
 export async function getStaticPaths() {
@@ -17,25 +18,33 @@ const items = reports
   .map((entry) => {
     const body = entry.body ?? '';
     const slug = entry.id.split('/').pop()!;
+    const num = slug.match(/^(\d+)/)?.[1] ?? '00';
     return {
       href: `/reports/${categorySlug}/${slug}/`,
       title: reportTitle(body, entry.id),
       summary: reportSummary(body),
+      category: categorySlug,
+      categoryTitle: category.title,
+      num,
     };
   });
 ---
 
-<Base title={category.title} description={category.description}>
-  <div class="crumbs">
-    <a href="/">Главная</a> / <a href="/reports/">Отчёты</a> / {category.title}
-  </div>
-  <h1>{category.title}</h1>
-  <p class="lead">{category.description}</p>
-
-  {items.map((item) => (
-    <div class="list-item">
-      <a href={item.href}>{item.title}</a>
-      <p>{item.summary}</p>
+<Base title={category.title} active="reports" description={category.description}>
+  <section class="page-hero">
+    <div class="crumbs" style="margin-bottom: 0.8rem;">
+      <a href="/">Главная</a> / <a href="/reports/">Отчёты</a> / {category.title}
     </div>
-  ))}
+    <h1 class="page-title gradient-text">{category.title}</h1>
+    <p class="page-sub">{category.description}</p>
+  </section>
+
+  <section class="container section">
+    <div class="cards">
+      {items.map((item) => <ReportCard {...item} />)}
+    </div>
+    <div class="btn-row" style="margin-top: 2rem;">
+      <a class="btn" href="/reports/">← Все отчёты</a>
+    </div>
+  </section>
 </Base>

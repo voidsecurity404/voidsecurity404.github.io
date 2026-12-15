@@ -1,15 +1,25 @@
 ---
+import '@fontsource/fira-code/400.css';
+import '@fontsource/fira-code/500.css';
+import '@fontsource/fira-code/600.css';
+import '@fontsource/fira-code/700.css';
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
   description?: string;
+  active?: string;
+  home?: boolean;
 }
 
-const { title, description = 'Портфолио web-пентеста: отчёты об уязвимостях, найденных в учебных лабораторных средах.' } = Astro.props;
-const path = Astro.url.pathname;
-const isActive = (prefix: string) =>
-  prefix === '/' ? path === '/' : path.startsWith(prefix);
+const {
+  title,
+  description = 'Портфолио web-пентеста: отчёты об уязвимостях, найденных в учебных лабораторных средах.',
+  active = '',
+  home = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -18,38 +28,15 @@ const isActive = (prefix: string) =>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#020617" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title === 'Главная' ? title : `${title} — voidsecurity404`}</title>
+    <title>{home ? 'voidsecurity404 — web pentest portfolio' : `${title} — voidsecurity404`}</title>
   </head>
   <body>
-    <header class="site-header">
-      <div class="container">
-        <a class="brand" href="/">
-          <span class="prompt">$</span> voidsecurity404
-        </a>
-        <nav class="main-nav">
-          <a href="/" class:list={{ active: isActive('/') }}>Главная</a>
-          <a href="/about/" class:list={{ active: isActive('/about') }}>Обо мне</a>
-          <a href="/reports/" class:list={{ active: isActive('/reports') }}>Отчёты</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <div class="container">
-        <slot />
-      </div>
+    <Header active={active} />
+    <main class:list={{ 'home-main': home }}>
+      <slot />
     </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <span>voidsecurity404 · web pentest portfolio</span>
-        <span>
-          <a href="https://github.com/voidsecurity404" target="_blank" rel="noopener">GitHub</a>
-          ·
-          <a href="https://github.com/voidsecurity404/voidsecurity404.github.io" target="_blank" rel="noopener">Исходный код</a>
-        </span>
-      </div>
-    </footer>
+    {!home && <Footer />}
   </body>
 </html>

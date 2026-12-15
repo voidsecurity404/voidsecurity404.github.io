@@ -1,42 +1,109 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const icons = {
+  skills: '<path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+  tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.9 2.9-2.1-2.1z"/>',
+  method: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  labs: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/>',
+  contact: '<path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/>',
+};
 ---
 
-<Base title="Обо мне">
-  <div class="prompt-line muted" style="font-family: var(--mono); color: var(--accent);">$ whoami</div>
-  <h1>Обо мне</h1>
-  <p class="lead">
-    Web-пентестер и CTF-игрок. Изучаю безопасность веб-приложений и документирую
-    найденные уязвимости в виде технических отчётов.
-  </p>
+<Base title="Обо мне" active="about">
+  <section class="page-hero">
+    <h1 class="page-title gradient-text">whoami</h1>
+    <div class="badge">Web Pentester · CTF Player</div>
+    <p class="page-sub" style="margin-top: 1.2rem;">
+      Изучаю безопасность веб-приложений и документирую найденные
+      уязвимости в виде технических отчётов. <span class="hl">Всё — в разрешённых лабораториях.</span>
+    </p>
+  </section>
 
-  <h2>Навыки</h2>
-  <ul class="clean">
-    <li>SQL Injection: обход аутентификации, UNION-based атаки, перечисление структуры БД (PostgreSQL, MSSQL, Oracle)</li>
-    <li>XSS: reflected, stored и DOM-based (HTML-контекст, атрибуты, JavaScript-строки, sink-функции)</li>
-    <li>CTF-машины: разведка, эксплуатация веб-уязвимостей, повышение привилегий до root</li>
-  </ul>
+  <section class="container section">
+    <div class="info-rows">
+      <div class="info-row">
+        <div class="info-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.skills} />
+          <span>Навыки</span>
+        </div>
+        <div class="info-content">
+          <ul>
+            <li><strong>SQL Injection</strong> — обход аутентификации, UNION-based атаки, перечисление структуры БД (PostgreSQL, MSSQL, Oracle)</li>
+            <li><strong>XSS</strong> — reflected, stored и DOM-based (HTML-контекст, атрибуты, JavaScript-строки, sink-функции)</li>
+            <li><strong>CTF-машины</strong> — разведка, эксплуатация веб-уязвимостей, повышение привилегий до root</li>
+          </ul>
+        </div>
+      </div>
 
-  <h2>Инструменты</h2>
-  <p class="muted">Инструменты, применённые в отчётах:</p>
-  <ul class="clean">
-    <li><strong>Nmap</strong> — разведка сети и сервисов</li>
-    <li><strong>Burp Suite</strong> — перехват, анализ и модификация HTTP-трафика</li>
-    <li><strong>sqlmap</strong> — автоматизированное обнаружение и эксплуатация SQL injection</li>
-    <li><strong>WPScan</strong> — сканирование уязвимостей WordPress</li>
-  </ul>
+      <div class="info-row">
+        <div class="info-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.tools} />
+          <span>Инструменты</span>
+        </div>
+        <div class="info-content">
+          <ul>
+            <li><strong>Nmap</strong> — разведка сети и сервисов</li>
+            <li><strong>Burp Suite</strong> — перехват, анализ и модификация HTTP-трафика</li>
+            <li><strong>sqlmap</strong> — автоматизированное обнаружение и эксплуатация SQL injection</li>
+            <li><strong>WPScan</strong> — сканирование уязвимостей WordPress</li>
+          </ul>
+        </div>
+      </div>
 
-  <h2>Методология</h2>
-  <ul class="clean">
-    <li><strong>Recon</strong> — определение открытых портов, сервисов и их версий</li>
-    <li><strong>Enumeration</strong> — изучение структуры веб-приложения, форм и точек входа</li>
-    <li><strong>Exploitation</strong> — практическое подтверждение уязвимости (proof of concept)</li>
-    <li><strong>Impact</strong> — анализ реального риска, который создаёт уязвимость</li>
-    <li><strong>Remediation</strong> — конкретные рекомендации по устранению</li>
-  </ul>
+      <div class="info-row">
+        <div class="info-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.method} />
+          <span>Методология</span>
+        </div>
+        <div class="info-content">
+          <ul>
+            <li><strong>Recon</strong> — открытые порты, сервисы и версии</li>
+            <li><strong>Enumeration</strong> — структура приложения, формы и точки входа</li>
+            <li><strong>Exploitation</strong> — подтверждение уязвимости (proof of concept)</li>
+            <li><strong>Impact</strong> — реальный риск, который создаёт уязвимость</li>
+            <li><strong>Remediation</strong> — конкретные меры защиты</li>
+          </ul>
+        </div>
+      </div>
 
-  <h2>Контакты</h2>
-  <ul class="clean">
-    <li>GitHub: <a href="https://github.com/voidsecurity404" target="_blank" rel="noopener">github.com/voidsecurity404</a></li>
-  </ul>
+      <div class="info-row">
+        <div class="info-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.labs} />
+          <span>Лаборатории</span>
+        </div>
+        <div class="info-content">
+          <div class="mini-grid">
+            <div class="mini-stat">
+              <div class="n">PortSwigger</div>
+              <div class="l">Web Security Academy · SQLi, XSS</div>
+            </div>
+            <div class="mini-stat">
+              <div class="n">VulnHub</div>
+              <div class="l">DC-1, DC-2 · boot2root</div>
+            </div>
+            <div class="mini-stat">
+              <div class="n">20</div>
+              <div class="l">отчёт в портфолио</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.contact} />
+          <span>Контакты</span>
+        </div>
+        <div class="info-content">
+          <p>GitHub: <a href="https://github.com/voidsecurity404" target="_blank" rel="noopener">github.com/voidsecurity404</a></p>
+          <p>Сайт: <a href="https://axir-bu.men">axir-bu.men</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top: 2rem;">
+      <a class="btn" href="/reports/">Смотреть отчёты →</a>
+    </div>
+  </section>
 </Base>

@@ -1,52 +1,43 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { categories } from '../lib/reports';
+import Logo from '../components/Logo.astro';
+import Doodles from '../components/Doodles.astro';
 
-const reports = await getCollection('reports');
-const countByCategory = (slug: string) =>
-  reports.filter((r) => r.id.startsWith(slug + '/')).length;
-const categoryCount = categories.filter((c) => countByCategory(c.slug) > 0).length;
+const icons = {
+  home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+  file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>',
+  github: '<path fill="currentColor" stroke="none" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>',
+};
+
+const links = [
+  { href: '/', label: 'Главная', icon: 'home' },
+  { href: '/about/', label: 'Обо мне', icon: 'user' },
+  { href: '/reports/', label: 'Отчёты', icon: 'file' },
+  { href: 'https://github.com/voidsecurity404', label: 'GitHub', icon: 'github' },
+];
 ---
 
-<Base title="Главная">
-  <section class="hero">
-    <div class="prompt-line">$ whoami</div>
-    <h1>Web Pentest Portfolio</h1>
-    <p class="lead">
-      Коллекция технических отчётов об уязвимостях веб-приложений, найденных
-      в разрешённых учебных лабораторных средах. Каждый отчёт описывает
-      уязвимость, шаги эксплуатации, воздействие и меры защиты.
-    </p>
-    <div class="btn-row">
-      <a class="btn primary" href="/reports/">Смотреть отчёты →</a>
-      <a class="btn" href="/about/">Обо мне</a>
+<Base title="Главная" active="home" home>
+  <section class="splash">
+    <Doodles />
+    <div class="splash-inner">
+      <Logo size={176} class="splash-logo" />
+      <h1 class="splash-title gradient-text">voidsecurity404</h1>
+      <p class="splash-sub">web pentest portfolio · <code>axir-bu.men</code></p>
+      <nav class="dock" aria-label="Быстрая навигация">
+        {links.map((l) => (
+          <a
+            href={l.href}
+            data-label={l.label}
+            aria-label={l.label}
+            target={l.icon === 'github' ? '_blank' : undefined}
+            rel={l.icon === 'github' ? 'noopener' : undefined}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[l.icon]} />
+          </a>
+        ))}
+      </nav>
     </div>
   </section>
-
-  <div class="stat-row">
-    <div class="stat">
-      <div class="num">{reports.length}</div>
-      <div class="label">отчётов</div>
-    </div>
-    <div class="stat">
-      <div class="num">{categoryCount}</div>
-      <div class="label">категории уязвимостей</div>
-    </div>
-    <div class="stat">
-      <div class="num">100%</div>
-      <div class="label">в разрешённых лабораториях</div>
-    </div>
-  </div>
-
-  <h2>Категории</h2>
-  <div class="cards">
-    {categories.map((cat) => (
-      <a class="card" href={`/reports/${cat.slug}/`}>
-        <div class="card-title">{cat.title}</div>
-        <p class="card-desc">{cat.description}</p>
-        <div class="card-meta">{countByCategory(cat.slug)} отчётов</div>
-      </a>
-    ))}
-  </div>
 </Base>

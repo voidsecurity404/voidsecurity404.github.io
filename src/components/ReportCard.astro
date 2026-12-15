@@ -1,0 +1,38 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  category: string;
+  categoryTitle: string;
+  num: string;
+}
+
+const { href, title, summary, category, categoryTitle, num } = Astro.props;
+
+const tagClass: Record<string, string> = {
+  'sql-injection': 'tag-sql',
+  xss: 'tag-xss',
+  'ctf-machines': 'tag-ctf',
+};
+const previewText = title.replace(/^Report\s+\d+\s*[—-]\s*/i, '');
+---
+
+<a
+  class="report-card"
+  href={href}
+  data-cat={category}
+  data-search={`${title} ${summary} ${categoryTitle}`.toLowerCase()}
+>
+  <div class={`card-preview cat-${category}`} data-num={num}>
+    <span>{previewText}</span>
+  </div>
+  <div class="card-body">
+    <div class="card-tags">
+      <span class={`tag ${tagClass[category] ?? 'tag-sql'}`}>{categoryTitle}</span>
+    </div>
+    <h3 class="card-title">{title}</h3>
+    <p class="card-summary">{summary}</p>
+    <div class="card-meta">отчёт {num} · axir-bu.men</div>
+  </div>
+</a>

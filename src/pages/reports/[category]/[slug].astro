@@ -20,21 +20,34 @@ const body = entry.body ?? '';
 const title = reportTitle(body, entry.id);
 const description = reportSummary(body);
 const { Content } = await render(entry);
+
+const tagClass: Record<string, string> = {
+  'sql-injection': 'tag-sql',
+  xss: 'tag-xss',
+  'ctf-machines': 'tag-ctf',
+};
+const slug = entry.id.split('/').pop() ?? '';
+const num = slug.match(/^(\d+)/)?.[1] ?? '00';
 ---
 
-<Base title={title} description={description}>
-  <div class="crumbs">
-    <a href="/">Главная</a> / <a href="/reports/">Отчёты</a> /
-    <a href={`/reports/${category.slug}/`}>{category.title}</a>
-  </div>
-  <span class="tag">{category.title}</span>
-  <h1>{title}</h1>
+<Base title={title} active="reports" description={description}>
+  <section class="page-hero report-hero">
+    <div class="crumbs">
+      <a href="/">Главная</a> / <a href="/reports/">Отчёты</a> /
+      <a href={`/reports/${category.slug}/`}>{category.title}</a>
+    </div>
+    <span class={`tag ${tagClass[category.slug] ?? 'tag-sql'}`}>{category.title}</span>
+    <h1 class="page-title gradient-text report-title">{title}</h1>
+  </section>
 
-  <article class="report-body">
-    <Content />
-  </article>
+  <section class="container section">
+    <article class="prose">
+      <Content />
+    </article>
 
-  <p style="margin-top: 32px;">
-    <a class="btn" href={`/reports/${category.slug}/`}>← Все отчёты категории</a>
-  </p>
+    <div class="btn-row" style="margin-top: 2rem;">
+      <a class="btn" href={`/reports/${category.slug}/`}>← Все отчёты категории</a>
+      <a class="btn" href="/reports/">Все категории</a>
+    </div>
+  </section>
 </Base>
