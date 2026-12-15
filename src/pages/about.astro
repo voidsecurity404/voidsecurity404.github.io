@@ -2,10 +2,13 @@
 import Base from '../layouts/Base.astro';
 
 const icons = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
   skills: '<path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
   tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.9 2.9-2.1-2.1z"/>',
   method: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   labs: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/>',
+  cert: '<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   contact: '<path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/>',
 };
 ---
@@ -20,7 +23,35 @@ const icons = {
   </section>
 
   <section class="container section">
+    <div class="about-intro">
+      <p>
+        Привет! Я Сарвар, ник в сети — <strong>voidsecurity404</strong>. Мне нравится
+        находить уязвимости в веб-приложениях и понимать, почему они возникают.
+        Каждую находку я проверяю в легальных учебных средах и описываю шаг за шагом:
+        от разведки до подтверждения уязвимости и рекомендаций по защите.
+      </p>
+    </div>
+
     <div class="info-rows">
+      <div class="info-row">
+        <div class="info-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.user} />
+          <span>О себе</span>
+        </div>
+        <div class="info-content">
+          <p>
+            Практикуюсь на платформах <strong>TryHackMe</strong>, <strong>PortSwigger Web Security Academy</strong>
+            и <strong>VulnHub</strong>. Основной интерес — веб-уязвимости: SQL Injection, XSS,
+            обход аутентификации и неправильная настройка серверов.
+          </p>
+          <p>
+            Помимо веба, решаю CTF-машины: прохожу путь от разведки сети до повышения привилегий
+            и получения доступа к root. Стараюсь не просто находить уязвимость, а понимать,
+            какой реальный риск она создаёт и как её исправить.
+          </p>
+        </div>
+      </div>
+
       <div class="info-row">
         <div class="info-label">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.skills} />
@@ -28,10 +59,10 @@ const icons = {
         </div>
         <div class="info-content">
           <ul>
-            <li><strong>Языки</strong> — Python, JavaScript, SQL, Bash</li>
+            <li><strong>Языки</strong> — Python (автоматизация и скрипты), JavaScript, SQL, Bash</li>
             <li><strong>Сети</strong> — TCP/IP, HTTP/HTTPS, DNS, работа с портами и сервисами</li>
-            <li><strong>Веб</strong> — HTML, CSS, REST API, cookies и сессии, PostgreSQL, MySQL</li>
-            <li><strong>Безопасность</strong> — OWASP Top 10: SQL Injection, XSS, broken access control, security misconfiguration</li>
+            <li><strong>Веб</strong> — HTML, CSS, REST API, cookies и сессии, PostgreSQL, MySQL, MSSQL, Oracle</li>
+            <li><strong>Безопасность</strong> — OWASP Top 10: SQL Injection, XSS, broken access control, security misconfiguration, identification and authentication failures</li>
             <li><strong>Системы</strong> — Linux, Windows, повышение привилегий в CTF-машинах</li>
           </ul>
         </div>
@@ -48,6 +79,8 @@ const icons = {
             <li><strong>Burp Suite</strong> — перехват, анализ и модификация HTTP-трафика</li>
             <li><strong>sqlmap</strong> — автоматизированное обнаружение и эксплуатация SQL injection</li>
             <li><strong>WPScan</strong> — сканирование уязвимостей WordPress</li>
+            <li><strong>DevTools и curl</strong> — анализ запросов и проверка ответов сервера</li>
+            <li><strong>Linux CLI и Git</strong> — работа в терминале и ведение проектов</li>
           </ul>
         </div>
       </div>
@@ -80,14 +113,44 @@ const icons = {
               <div class="l">Web Security Academy · SQLi, XSS</div>
             </div>
             <div class="mini-stat">
-              <div class="n">VulnHub</div>
-              <div class="l">DC-1, DC-2 · boot2root</div>
-            </div>
-            <div class="mini-stat">
               <div class="n">TryHackMe</div>
               <div class="l">Pre Security · сертификат</div>
             </div>
+            <div class="mini-stat">
+              <div class="n">VulnHub</div>
+              <div class="l">DC-1, DC-2 · boot2root</div>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.cert} />
+          <span>Сертификаты</span>
+        </div>
+        <div class="info-content">
+          <ul>
+            <li><strong>TryHackMe — Pre Security Learning Path</strong> (2026) — 19 часов 10 минут, основы сетей, Linux и веб-безопасности</li>
+          </ul>
+          <p style="margin-top: 0.6rem;">
+            <a href="/certificates/">Открыть страницу сертификатов →</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons.target} />
+          <span>В планах</span>
+        </div>
+        <div class="info-content">
+          <ul>
+            <li>Пройти больше лабораторий PortSwigger: access control, SSRF, XXE</li>
+            <li>Получить новые сертификаты TryHackMe</li>
+            <li>Попробовать себя в bug bounty на легальных площадках</li>
+            <li>Писать собственные скрипты на Python для автоматизации проверок</li>
+          </ul>
         </div>
       </div>
 
