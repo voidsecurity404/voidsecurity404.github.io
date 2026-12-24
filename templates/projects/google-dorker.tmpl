@@ -1,0 +1,43 @@
+{{define "body" -}}
+<h2>Зачем это нужно</h2>
+<p>Google dork — это запрос со специальными операторами (<code>site:</code>, <code>inurl:</code>, <code>filetype:</code>, <code>intitle:</code>), который находит то, что обычный поиск не покажет. С него часто начинается разведка в пентесте и bug bounty. Писать десятки таких запросов под каждый домен вручную долго и легко что-то забыть. Google Dorker готовит весь набор сам.</p>
+<blockquote><p>Это пассивный инструмент: он работает с индексом поисковых систем и не обращается к цели. Применять его всё равно нужно только к своим доменам или в рамках разрешённого scope.</p></blockquote>
+
+<h2>Что находят дорки</h2>
+<table>
+  <thead><tr><th>Запрос</th><th>Что ищет</th></tr></thead>
+  <tbody>
+    <tr><td><code>site:example.com inurl:admin</code></td><td>Страницы админ-панелей</td></tr>
+    <tr><td><code>site:example.com filetype:sql</code></td><td>Случайно открытые дампы баз данных</td></tr>
+    <tr><td><code>site:example.com intitle:"index of"</code></td><td>Открытые каталоги</td></tr>
+    <tr><td><code>site:example.com filetype:env</code></td><td>Конфигурации с секретами</td></tr>
+  </tbody>
+</table>
+
+<h2>Возможности</h2>
+<ul>
+  <li><strong>11 категорий и 40+ дорков</strong> — панели входа, открытые каталоги, конфигурации, базы и бэкапы, логи, страницы ошибок, API и dev-окружения, URL с параметрами, утечки на сторонних сайтах, поддомены.</li>
+  <li><strong>Уровень риска</strong> у каждого запроса: <code>HIGH</code>, <code>MEDIUM</code> или <code>INFO</code>.</li>
+  <li><strong>Готовые ссылки</strong> для Google, Bing, DuckDuckGo и Yandex.</li>
+  <li><strong>HTML-отчёт</strong> с фильтром и кнопкой копирования, а также TXT и JSON для других инструментов.</li>
+</ul>
+
+<h2>Главное решение: три режима</h2>
+<p>Поисковики блокируют автоматические запросы, поэтому программа не зависит от одного способа и сама выбирает доступный:</p>
+<ol>
+  <li><strong>Google Custom Search API</strong> — если задан ключ. Самый надёжный источник результатов, бесплатно 100 запросов в день.</li>
+  <li><strong>SearXNG</strong> — если ключа нет, но сервис отвечает.</li>
+  <li><strong>Только ссылки</strong> — работает всегда: запрос открывает ваш браузер, а не скрипт.</li>
+</ol>
+
+<h2>Запуск</h2>
+<p>Нужен Python 3.8+.</p>
+<pre><code>git clone https://github.com/voidsecurity404/google-dorker.git
+cd google-dorker
+pip install -r requirements.txt
+
+python3 main.py -d example.com
+python3 main.py -d example.com -c "Login and admin panels"
+python3 main.py --list-categories</code></pre>
+<p>Режим можно задать явно через <code>--engine</code> (<code>auto</code>, <code>cse</code>, <code>searxng</code>, <code>links</code>), паузу между запросами — через <code>--delay</code>. Новый дорк добавляется одной записью в словарь <code>DORKS</code> в <code>main.py</code>.</p>
+{{- end}}

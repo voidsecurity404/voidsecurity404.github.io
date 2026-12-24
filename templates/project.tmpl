@@ -1,0 +1,41 @@
+{{define "content" -}}
+{{$p := .Project}}
+<section class="page-hero report-hero">
+  <nav class="crumbs" aria-label="Путь">
+    <a href="/">Главная</a><span>/</span><a href="/projects/">My Projects</a><span>/</span><span>{{$p.Name}}</span>
+  </nav>
+  <h1 class="report-title gradient-text">{{$p.Name}}</h1>
+  <p class="page-sub">{{$p.Tagline}}</p>
+  <div class="btn-row">
+    <a class="btn" href="{{$p.Repo}}" target="_blank" rel="noopener">Код на GitHub →</a>
+    {{if $p.Release}}<a class="btn" href="{{$p.Release}}" target="_blank" rel="noopener">Скачать релиз →</a>{{end}}
+  </div>
+</section>
+
+<section class="container section">
+  <dl class="facts">
+    {{range $p.Facts}}<div><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>
+    {{end}}
+  </dl>
+
+  {{if $p.Shots}}
+  <div class="shots">
+    {{range $p.Shots}}
+    <figure>
+      <a href="/projects/{{$p.Slug}}/{{.Src}}" target="_blank" rel="noopener"><img src="/projects/{{$p.Slug}}/{{.Src}}" width="{{.W}}" height="{{.H}}" alt="{{.Caption}}" loading="lazy" /></a>
+      <figcaption>{{.Caption}}</figcaption>
+    </figure>
+    {{end}}
+  </div>
+  {{end}}
+
+  <article class="prose project-prose">
+{{template "body" .}}
+  </article>
+
+  <nav class="project-pager" aria-label="Другие проекты">
+    {{with .Prev}}<a class="btn" href="/projects/{{.Slug}}/">← {{.Name}}</a>{{else}}<a class="btn" href="/projects/">← Все проекты</a>{{end}}
+    {{with .Next}}<a class="btn" href="/projects/{{.Slug}}/">{{.Name}} →</a>{{else}}<a class="btn" href="/projects/">Все проекты →</a>{{end}}
+  </nav>
+</section>
+{{- end}}

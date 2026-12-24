@@ -1,0 +1,38 @@
+{{define "body" -}}
+<h2>Зачем это нужно</h2>
+<p>Большинство мошеннических сообщений и вредоносных APK люди открывают на телефоне. Цель проекта — перенести защитные функции настольного <a href="/projects/secgram/">SecGram</a> туда, где они нужнее всего.</p>
+<blockquote><p>Это неофициальный клиент на основе <a href="https://github.com/DrKLO/Telegram" target="_blank" rel="noopener">Telegram для Android</a> 13.1.1. Он не связан с Telegram FZ-LLC.</p></blockquote>
+
+<h2>Текущее состояние</h2>
+<p>Проект находится в разработке. Сейчас это рабочий клиент со своей сборкой, а не полный аналог настольной версии.</p>
+<table>
+  <thead><tr><th>Часть</th><th>Состояние</th></tr></thead>
+  <tbody>
+    <tr><td>Своё имя, иконка и идентификатор <code>uz.secgram.app</code></td><td>Готово</td></tr>
+    <tr><td>Отключены проверки обновлений и Google Play Billing</td><td>Готово</td></tr>
+    <tr><td>Подписанный APK собирается в GitHub Actions по тегу</td><td>Готово</td></tr>
+    <tr><td>Проверка ссылок, детектор мошенничества, IOC, ghost-режим, удалённые сообщения</td><td>Переносится с десктопа</td></tr>
+  </tbody>
+</table>
+
+<h2>Технические решения</h2>
+<ul>
+  <li><strong>Установка рядом</strong> — свой идентификатор приложения позволяет держать SecGram и официальный Telegram одновременно.</li>
+  <li><strong>Секреты вне кода</strong> — <code>API_ID</code>, <code>API_HASH</code> и ключ подписи хранятся в секретах репозитория и попадают только в сборку.</li>
+  <li><strong>Автоматический релиз</strong> — тег <code>v*</code> запускает сборку, подпись и публикацию APK.</li>
+</ul>
+
+<h2>Известное ограничение</h2>
+<p>Push-уведомления Firebase работают только в официальном приложении. Поэтому SecGram получает сообщения, пока работает в фоне.</p>
+
+<h2>Установка</h2>
+<ol>
+  <li>Скачайте <code>SecGram-1.0.3-android-universal.apk</code> со страницы релизов.</li>
+  <li>Откройте файл на телефоне и разрешите установку из этого источника.</li>
+</ol>
+<h3>Сборка из исходников</h3>
+<pre><code>./gradlew :TMessagesProj_App:assembleAfatRelease \
+  -PSECGRAM_APP_ID=&lt;id&gt; -PSECGRAM_APP_HASH=&lt;hash&gt; \
+  -PRELEASE_KEY_ALIAS=secgram \
+  -PRELEASE_KEY_PASSWORD=&lt;pass&gt; -PRELEASE_STORE_PASSWORD=&lt;pass&gt;</code></pre>
+{{- end}}

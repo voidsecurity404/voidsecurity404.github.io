@@ -1,0 +1,36 @@
+{{define "content" -}}
+<section class="page-hero">
+  <h1 class="page-title gradient-text">My Projects</h1>
+  <p class="page-sub">
+    Инструменты для <span class="hl">разведки, расследований и защиты</span>, а также системные
+    программы, которые мне хотелось иметь под рукой. Весь код открыт на GitHub. Откройте карточку,
+    чтобы узнать, что проект умеет, как устроен и как его запустить.
+  </p>
+</section>
+
+<section class="container section">
+  {{range .ProjectGroups}}
+  <div class="project-group">
+    <h2 class="group-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{icon .Icon}}</svg>
+      <span>{{.Title}}</span>
+    </h2>
+    <div class="project-grid">
+      {{range .Projects}}{{$p := .}}
+      <a class="project-card" href="/projects/{{.Slug}}/">
+        <div class="project-cover">
+          {{with .Cover}}<img src="/projects/{{$p.Slug}}/{{.Src}}" width="{{.W}}" height="{{.H}}" alt="" loading="lazy" />{{else}}<div class="cover-text" aria-hidden="true"><b>$ {{.Slug}}</b>{{range .Lines}}<span>{{.}}</span>{{end}}</div>{{end}}
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">{{.Name}}</h3>
+          <div class="card-tags">{{range .Tags}}<span class="tag tag-sql">{{.}}</span>{{end}}</div>
+          <p class="card-summary">{{.Summary}}</p>
+          <span class="card-more">Подробнее →</span>
+        </div>
+      </a>
+      {{end}}
+    </div>
+  </div>
+  {{end}}
+</section>
+{{- end}}

@@ -34,17 +34,22 @@ type Certificate struct {
 type PageData struct {
 	Title        string // final <title> text
 	Description  string
-	Active       string // nav key: "home" | "about" | "certificates"
+	Active       string // nav key: "home" | "about" | "projects" | "certificates"
 	Home         bool
 	Year         int
 	CSSVer       string // cache-busting hash for /css/global.css
 	JSVer        string // cache-busting hash for /js/matrix.js
 	Certificates []Certificate
+
+	ProjectGroups []ProjectGroup // /projects/
+	Project       *Project       // /projects/<slug>/
+	Prev, Next    *Project       // neighbours of Project, nil at the ends
 }
 
 // page ties a template file and output path to its data.
 type page struct {
 	template string // file under templates/, e.g. "index.tmpl"
+	body     string // optional extra file under templates/ defining "body"
 	out      string // path under dist/, e.g. "index.html"
 	data     PageData
 }
@@ -89,7 +94,7 @@ func run() error {
 	cssVer := hashFile(filepath.Join(srcStatic, "css", "global.css"))
 	jsVer := hashFile(filepath.Join(srcStatic, "js", "matrix.js"))
 
-	pages := buildPages(year, cssVer, jsVer)
+	pages := append(buildPages(year, cssVer, jsVer), projectPages(year, cssVer, jsVer)...)
 	for _, p := range pages {
 		if err := render(layout, p); err != nil {
 			return fmt.Errorf("render %s: %w", p.template, err)
@@ -182,7 +187,11 @@ func render(layout *template.Template, p page) error {
 	if err != nil {
 		return err
 	}
-	if _, err := t.ParseFiles(filepath.Join(srcTemplates, p.template)); err != nil {
+	files := []string{filepath.Join(srcTemplates, p.template)}
+	if p.body != "" {
+		files = append(files, filepath.Join(srcTemplates, p.body))
+	}
+	if _, err := t.ParseFiles(files...); err != nil {
 		return err
 	}
 
