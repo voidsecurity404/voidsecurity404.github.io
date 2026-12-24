@@ -18,7 +18,7 @@
     <script src="/js/matrix.js" defer></script>
   </head>
   <body>
-    {{if not .Home}}<canvas class="matrix-rain matrix-rain--ambient" aria-hidden="true" data-font="14" data-opacity="0.1" data-fade="0.07"></canvas>{{end}}
+    {{if not .Home}}<canvas class="matrix-rain matrix-rain--ambient" aria-hidden="true" data-font="16" data-opacity="0.45" data-fade="0.06"></canvas>{{end}}
     {{template "header" .}}
     <main{{if .Home}} class="home-main"{{end}}>
       {{template "content" .}}
