@@ -27,7 +27,8 @@ type Project struct {
 	Release string // releases page; empty when there are no published builds
 	Facts   []Fact
 	Shots   []Shot
-	Card    string // card image in the same folder, when no single shot fits (phone screens)
+	Card    string   // card image in the same folder, when no single shot fits (phone screens)
+	Lines   []string // text cover for projects without screenshots
 }
 
 // Clip reports whether the shot is an animated recording.
@@ -116,6 +117,7 @@ func projectGroups() []ProjectGroup {
 					Tags:    []string{"C++", "Qt", "SOC / CERT", "DFIR"},
 					Repo:    gh + "secgram",
 					Release: gh + "secgram/releases",
+					Lines:   []string{"ссылки: гомоглифы, редиректы, фишинг", "файлы: APK, PDF, PE, ZIP, VBA", "IOC: STIX 2.1, MISP, TheHive", "журнал: AES-256-GCM"},
 					Facts: []Fact{
 						{"Тип", "Десктопный клиент Telegram"},
 						{"Основа", "Telegram Desktop"},
@@ -123,33 +125,22 @@ func projectGroups() []ProjectGroup {
 						{"Экспорт IOC", "JSON, CSV, STIX 2.1, MISP, TheHive"},
 						{"Лицензия", "GPLv3 с исключением OpenSSL"},
 					},
-					Shots: []Shot{
-						{"demo.gif", "Запуск SecGram: вход и настройки. Инструменты безопасности открываются после входа в аккаунт", 900, 562},
-						{"settings.webp", "Настройки до входа: язык, соединение, масштаб и темы", 1280, 800},
-						{"login.webp", "Вход по номеру телефона", 1280, 800},
-					},
 				},
 				{
 					Slug:    "secgram-android",
 					Name:    "SecGram для Android",
 					Tagline: "Мобильная версия SecGram на основе Telegram для Android",
-					Summary: "Ставится рядом с официальным Telegram под своим идентификатором. База и подписанная сборка готовы, функции безопасности переносятся с десктопа.",
+					Summary: "Ставится рядом с официальным Telegram под своим идентификатором. Проверяет ссылки и APK до открытия, защищает код входа, сохраняет удалённые сообщения и чистит метаданные.",
 					Tags:    []string{"Java", "Android", "CI/CD"},
 					Repo:    gh + "secgram-android",
 					Release: gh + "secgram-android/releases",
+					Lines:   []string{"ссылки, APK и коды входа под защитой", "удалённые сообщения остаются в чате", "ghost-режим и чистка метаданных", "обновление только с тем же ключом"},
 					Facts: []Fact{
 						{"Тип", "Мобильный клиент Telegram"},
 						{"Основа", "Telegram для Android 13.1.1"},
 						{"Релиз", "v1.0.3: универсальный APK"},
-						{"Статус", "В разработке"},
+						{"Идентификатор", "uz.secgram.app"},
 						{"Лицензия", "GPLv2"},
-					},
-					Card: "card.webp",
-					Shots: []Shot{
-						{"demo.gif", "Запуск приложения и ночная тема", 360, 740},
-						{"drawer.webp", "SecGram под своим именем и значком", 720, 1480},
-						{"intro-dark.webp", "Стартовый экран, ночная тема", 720, 1480},
-						{"login.webp", "Вход по номеру телефона", 720, 1480},
 					},
 				},
 				{

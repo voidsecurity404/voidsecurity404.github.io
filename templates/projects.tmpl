@@ -19,7 +19,7 @@
       {{range .Projects}}{{$p := .}}
       <a class="project-card" href="/projects/{{.Slug}}/">
         <div class="project-cover">
-          {{with .Cover}}<img src="/projects/{{$p.Slug}}/{{.Src}}" width="{{.W}}" height="{{.H}}" alt="" loading="lazy" />{{end}}
+          {{with .Cover}}<img src="/projects/{{$p.Slug}}/{{.Src}}" width="{{.W}}" height="{{.H}}" alt="" loading="lazy" />{{else}}<div class="cover-text" aria-hidden="true"><b>$ {{.Slug}}</b>{{range .Lines}}<span>{{.}}</span>{{end}}</div>{{end}}
         </div>
         <div class="card-body">
           <h3 class="card-title">{{.Name}}</h3>

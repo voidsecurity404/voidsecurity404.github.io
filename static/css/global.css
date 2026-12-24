@@ -805,6 +805,29 @@ main.home-main {
   object-position: top;
 }
 
+.cover-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  color: var(--muted);
+  font-size: clamp(0.7rem, 1.4vw, 0.86rem);
+}
+
+.cover-text b {
+  margin-bottom: 0.4rem;
+  color: var(--purple);
+  font-size: 1.15em;
+  font-weight: 600;
+}
+
+.cover-text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .project-card .card-title {
   font-size: 1.05rem;
 }
