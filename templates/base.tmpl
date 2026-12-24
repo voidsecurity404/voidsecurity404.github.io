@@ -13,9 +13,9 @@
       href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/global.css?v={{.CSSVer}}" />
     <title>{{.Title}}</title>
-    <script src="/js/matrix.js" defer></script>
+    <script src="/js/matrix.js?v={{.JSVer}}" defer></script>
   </head>
   <body>
     {{if not .Home}}<canvas class="matrix-rain matrix-rain--ambient" aria-hidden="true" data-font="16" data-opacity="0.45" data-fade="0.06"></canvas>{{end}}

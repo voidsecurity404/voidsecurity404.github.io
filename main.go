@@ -8,6 +8,8 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"html/template"
 	"io"
@@ -35,6 +37,8 @@ type PageData struct {
 	Active       string // nav key: "home" | "about" | "certificates"
 	Home         bool
 	Year         int
+	CSSVer       string // cache-busting hash for /css/global.css
+	JSVer        string // cache-busting hash for /js/matrix.js
 	Certificates []Certificate
 }
 
@@ -82,7 +86,10 @@ func run() error {
 		),
 	)
 
-	pages := buildPages(year)
+	cssVer := hashFile(filepath.Join(srcStatic, "css", "global.css"))
+	jsVer := hashFile(filepath.Join(srcStatic, "js", "matrix.js"))
+
+	pages := buildPages(year, cssVer, jsVer)
 	for _, p := range pages {
 		if err := render(layout, p); err != nil {
 			return fmt.Errorf("render %s: %w", p.template, err)
@@ -99,7 +106,7 @@ func run() error {
 	return nil
 }
 
-func buildPages(year int) []page {
+func buildPages(year int, cssVer, jsVer string) []page {
 	const desc = "Портфолио web-пентеста: сертификаты и навыки в области информационной безопасности."
 
 	certs := []Certificate{
@@ -124,6 +131,8 @@ func buildPages(year int) []page {
 				Active:      "home",
 				Home:        true,
 				Year:        year,
+				CSSVer:      cssVer,
+				JSVer:       jsVer,
 			},
 		},
 		{
@@ -134,6 +143,8 @@ func buildPages(year int) []page {
 				Description: desc,
 				Active:      "about",
 				Year:        year,
+				CSSVer:      cssVer,
+				JSVer:       jsVer,
 			},
 		},
 		{
@@ -144,10 +155,24 @@ func buildPages(year int) []page {
 				Description:  "Сертификаты в области информационной безопасности: TryHackMe, Pre Security.",
 				Active:       "certificates",
 				Year:         year,
+				CSSVer:       cssVer,
+				JSVer:        jsVer,
 				Certificates: certs,
 			},
 		},
 	}
+}
+
+// hashFile returns a short content hash used to cache-bust an asset URL.
+// If the file can't be read, it falls back to a timestamp so a deploy still
+// produces a fresh URL rather than failing the build.
+func hashFile(path string) string {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return fmt.Sprintf("%d", time.Now().Unix())
+	}
+	sum := sha256.Sum256(data)
+	return hex.EncodeToString(sum[:])[:10]
 }
 
 // render clones the shared layout, adds the page's own content template
