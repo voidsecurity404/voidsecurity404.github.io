@@ -1,0 +1,159 @@
+{{define "content" -}}
+<section class="page-hero">
+  <h1 class="page-title gradient-text">whoami</h1>
+  <div class="badge">Web Pentester · CTF Player</div>
+  <p class="page-sub" style="margin-top: 1.2rem;">
+    Изучаю безопасность веб-приложений и подтверждаю знания сертификатами TryHackMe. <span class="hl">Всё — в разрешённых лабораториях.</span>
+  </p>
+</section>
+
+<section class="container section">
+  <div class="about-intro">
+    <p>
+      Привет! Я Сарвар, ник в сети — <strong>voidsecurity404</strong>. Мне нравится
+      находить уязвимости в веб-приложениях и понимать, почему они возникают.
+      Каждую находку я проверяю в легальных учебных средах и описываю шаг за шагом:
+      от разведки до подтверждения уязвимости и рекомендаций по защите.
+    </p>
+  </div>
+
+  <div class="info-rows">
+    <div class="info-row">
+      <div class="info-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "user"}}</svg>
+        <span>О себе</span>
+      </div>
+      <div class="info-content">
+        <p>
+          Практикуюсь на платформах <strong>TryHackMe</strong>, <strong>PortSwigger Web Security Academy</strong>
+          и <strong>VulnHub</strong>. Основной интерес — веб-уязвимости: SQL Injection, XSS,
+          обход аутентификации и неправильная настройка серверов.
+        </p>
+        <p>
+          Помимо веба, решаю CTF-машины: прохожу путь от разведки сети до повышения привилегий
+          и получения доступа к root. Стараюсь не просто находить уязвимость, а понимать,
+          какой реальный риск она создаёт и как её исправить.
+        </p>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "skills"}}</svg>
+        <span>Навыки</span>
+      </div>
+      <div class="info-content">
+        <ul>
+          <li><strong>Языки</strong> — Python (автоматизация и скрипты), JavaScript, SQL, Bash</li>
+          <li><strong>Сети</strong> — TCP/IP, HTTP/HTTPS, DNS, работа с портами и сервисами</li>
+          <li><strong>Веб</strong> — HTML, CSS, REST API, cookies и сессии, PostgreSQL, MySQL, MSSQL, Oracle</li>
+          <li><strong>Безопасность</strong> — OWASP Top 10: SQL Injection, XSS, broken access control, security misconfiguration, identification and authentication failures</li>
+          <li><strong>Системы</strong> — Linux, Windows, повышение привилегий в CTF-машинах</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "tools"}}</svg>
+        <span>Инструменты</span>
+      </div>
+      <div class="info-content">
+        <ul>
+          <li><strong>Nmap</strong> — разведка сети и сервисов</li>
+          <li><strong>Burp Suite</strong> — перехват, анализ и модификация HTTP-трафика</li>
+          <li><strong>sqlmap</strong> — автоматизированное обнаружение и эксплуатация SQL injection</li>
+          <li><strong>WPScan</strong> — сканирование уязвимостей WordPress</li>
+          <li><strong>DevTools и curl</strong> — анализ запросов и проверка ответов сервера</li>
+          <li><strong>Linux CLI и Git</strong> — работа в терминале и ведение проектов</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "method"}}</svg>
+        <span>Методология</span>
+      </div>
+      <div class="info-content">
+        <ul>
+          <li><strong>Recon</strong> — открытые порты, сервисы и версии</li>
+          <li><strong>Enumeration</strong> — структура приложения, формы и точки входа</li>
+          <li><strong>Exploitation</strong> — подтверждение уязвимости (proof of concept)</li>
+          <li><strong>Impact</strong> — реальный риск, который создаёт уязвимость</li>
+          <li><strong>Remediation</strong> — конкретные меры защиты</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "labs"}}</svg>
+        <span>Лаборатории</span>
+      </div>
+      <div class="info-content">
+        <div class="mini-grid">
+          <div class="mini-stat">
+            <div class="n">PortSwigger</div>
+            <div class="l">Web Security Academy · SQLi, XSS</div>
+          </div>
+          <div class="mini-stat">
+            <div class="n">TryHackMe</div>
+            <div class="l">Pre Security · сертификат</div>
+          </div>
+          <div class="mini-stat">
+            <div class="n">VulnHub</div>
+            <div class="l">DC-1, DC-2 · boot2root</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "cert"}}</svg>
+        <span>Сертификаты</span>
+      </div>
+      <div class="info-content">
+        <ul>
+          <li><strong>TryHackMe — Pre Security Learning Path</strong> (2026) — 19 часов 10 минут, основы сетей, Linux и веб-безопасности</li>
+        </ul>
+        <p style="margin-top: 0.6rem;">
+          <a href="/certificates/">Открыть страницу сертификатов →</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "target"}}</svg>
+        <span>В планах</span>
+      </div>
+      <div class="info-content">
+        <ul>
+          <li>Пройти больше лабораторий PortSwigger: access control, SSRF, XXE</li>
+          <li>Получить новые сертификаты TryHackMe</li>
+          <li>Попробовать себя в bug bounty на легальных площадках</li>
+          <li>Писать собственные скрипты на Python для автоматизации проверок</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "contact"}}</svg>
+        <span>Контакты</span>
+      </div>
+      <div class="info-content">
+        <p>GitHub: <a href="https://github.com/voidsecurity404" target="_blank" rel="noopener">github.com/voidsecurity404</a></p>
+        <p>TryHackMe: <a href="https://tryhackme.com/p/voidsecurity" target="_blank" rel="noopener">tryhackme.com/p/voidsecurity</a></p>
+        <p>Сайт: <a href="https://axir-bu.men">axir-bu.men</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row" style="margin-top: 2rem;">
+    <a class="btn" href="/certificates/">Смотреть сертификаты →</a>
+  </div>
+</section>
+{{- end}}

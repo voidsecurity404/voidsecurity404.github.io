@@ -1,0 +1,27 @@
+{{define "content" -}}
+<section class="splash">
+  <canvas class="matrix-rain matrix-rain--splash" aria-hidden="true" data-font="16" data-opacity="0.55" data-fade="0.06"></canvas>
+  <div class="splash-inner">
+    {{logo 176 "splash-logo"}}
+    <h1 class="splash-title gradient-text">voidsecurity404</h1>
+    <p class="splash-sub">web pentest portfolio · <code>axir-bu.men</code></p>
+    <nav class="dock" aria-label="Быстрая навигация">
+      <a href="/" data-label="Главная" aria-label="Главная">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "home"}}</svg>
+      </a>
+      <a href="/about/" data-label="Обо мне" aria-label="Обо мне">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "user"}}</svg>
+      </a>
+      <a href="/certificates/" data-label="Сертификаты" aria-label="Сертификаты">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "cert"}}</svg>
+      </a>
+      <a href="https://github.com/voidsecurity404" data-label="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "github"}}</svg>
+      </a>
+      <a href="https://tryhackme.com/p/voidsecurity" data-label="TryHackMe" aria-label="TryHackMe" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "thm"}}</svg>
+      </a>
+    </nav>
+  </div>
+</section>
+{{- end}}

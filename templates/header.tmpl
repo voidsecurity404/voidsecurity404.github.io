@@ -1,0 +1,27 @@
+{{define "header" -}}
+<header class="site-header">
+  <a class="brand" href="/">
+    {{logo 40 "brand-logo"}}
+    <span class="brand-name">voidsecurity404</span>
+  </a>
+
+  <nav class="top-nav" aria-label="Основная навигация">
+    <a href="/" title="Главная" aria-label="Главная"{{if eq .Active "home"}} class="active"{{end}}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "home"}}</svg>
+      <span>Главная</span>
+    </a>
+    <a href="/about/" title="Обо мне" aria-label="Обо мне"{{if eq .Active "about"}} class="active"{{end}}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "user"}}</svg>
+      <span>Обо мне</span>
+    </a>
+    <a href="/certificates/" title="Сертификаты" aria-label="Сертификаты"{{if eq .Active "certificates"}} class="active"{{end}}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "cert"}}</svg>
+      <span>Сертификаты</span>
+    </a>
+    <a href="https://github.com/voidsecurity404" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "github"}}</svg>
+      <span>GitHub</span>
+    </a>
+  </nav>
+</header>
+{{- end}}

@@ -1,0 +1,33 @@
+{{define "footer" -}}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="socials">
+      <a href="https://github.com/voidsecurity404" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "github"}}</svg>
+      </a>
+      <a href="https://github.com/voidsecurity404/voidsecurity404.github.io" target="_blank" rel="noopener" aria-label="Исходный код" title="Исходный код">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "code"}}</svg>
+      </a>
+      <a href="https://tryhackme.com/p/voidsecurity" target="_blank" rel="noopener" aria-label="TryHackMe" title="TryHackMe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "thm"}}</svg>
+      </a>
+      <a href="https://axir-bu.men" aria-label="Сайт" title="axir-bu.men">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{icon "globe"}}</svg>
+      </a>
+    </div>
+
+    <hr />
+
+    <nav class="footer-nav" aria-label="Навигация в подвале">
+      <a href="/">Главная</a>
+      <a href="/about/">Обо мне</a>
+      <a href="/certificates/">Сертификаты</a>
+    </nav>
+
+    <div class="footer-meta">
+      <span>© voidsecurity404 {{.Year}}</span>
+      <span>axir-bu.men</span>
+    </div>
+  </div>
+</footer>
+{{- end}}
