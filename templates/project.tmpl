@@ -19,7 +19,7 @@
   </dl>
 
   {{if $p.Shots}}
-  <div class="shots">
+  <div class="shots{{if $p.Phone}} phone{{end}}">
     {{range $p.Shots}}
     <figure>
       <a href="/projects/{{$p.Slug}}/{{.Src}}" target="_blank" rel="noopener"><img src="/projects/{{$p.Slug}}/{{.Src}}" width="{{.W}}" height="{{.H}}" alt="{{.Caption}}" loading="lazy" /></a>

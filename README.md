@@ -73,7 +73,7 @@ go run . && (cd dist && python3 -m http.server 4321)   # http://localhost:4321
 
 1. Добавьте элемент `Project` в `projectGroups` в `projects.go`.
 2. Опишите проект в `templates/projects/<slug>.tmpl` внутри `{{define "body"}}`.
-3. Скриншоты положите в `static/projects/<slug>/` и перечислите в `Shots`.
+3. Скриншоты положите в `static/projects/<slug>/` и перечислите в `Shots`: первой — запись `.gif`, на карточку попадёт первый статичный кадр (или `Card`).
 
 ## Деплой
 

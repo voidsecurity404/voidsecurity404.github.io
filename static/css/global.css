@@ -805,29 +805,6 @@ main.home-main {
   object-position: top;
 }
 
-.cover-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  width: 100%;
-  padding: 1rem 1.5rem;
-  color: var(--muted);
-  font-size: clamp(0.7rem, 1.4vw, 0.86rem);
-}
-
-.cover-text b {
-  margin-bottom: 0.4rem;
-  color: var(--purple);
-  font-size: 1.15em;
-  font-weight: 600;
-}
-
-.cover-text span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .project-card .card-title {
   font-size: 1.05rem;
 }
@@ -885,9 +862,19 @@ main.home-main {
   overflow: hidden;
 }
 
-/* An odd number of shots: the first one takes the whole row. */
-.shots figure:first-child:nth-last-child(odd) {
+/* The recording comes first and takes the whole row, never enlarged. */
+.shots:not(.phone) figure:first-child {
   grid-column: 1 / -1;
+}
+
+.shots:not(.phone) figure:first-child img {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.shots.phone {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .shots img {
@@ -1311,6 +1298,10 @@ main.home-main {
   .cards,
   .shots {
     grid-template-columns: 1fr;
+  }
+
+  .shots.phone {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .mini-grid {

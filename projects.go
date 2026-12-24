@@ -1,5 +1,7 @@
 package main
 
+import "strings"
+
 // Shot is one screenshot on a project page.
 type Shot struct {
 	Src     string // path under /projects/<slug>/
@@ -25,16 +27,27 @@ type Project struct {
 	Release string // releases page; empty when there are no published builds
 	Facts   []Fact
 	Shots   []Shot
-	Lines   []string // text cover for projects without screenshots
+	Card    string // card image in the same folder, when no single shot fits (phone screens)
 }
 
-// Cover is the screenshot shown on the card, or nil.
+// Clip reports whether the shot is an animated recording.
+func (s Shot) Clip() bool { return strings.HasSuffix(s.Src, ".gif") }
+
+// Cover is the still shown on the card: recordings are too heavy for a list.
 func (p Project) Cover() *Shot {
-	if len(p.Shots) == 0 {
-		return nil
+	if p.Card != "" {
+		return &Shot{Src: p.Card, W: 1280, H: 800}
 	}
-	return &p.Shots[0]
+	for i := range p.Shots {
+		if !p.Shots[i].Clip() {
+			return &p.Shots[i]
+		}
+	}
+	return nil
 }
+
+// Phone reports whether the shots are portrait phone screens.
+func (p Project) Phone() bool { return len(p.Shots) > 0 && p.Shots[0].H > p.Shots[0].W*3/2 }
 
 // ProjectGroup is a titled set of projects on /projects/.
 type ProjectGroup struct {
@@ -67,15 +80,15 @@ func projectGroups() []ProjectGroup {
 						{"Лицензия", "MIT"},
 					},
 					Shots: []Shot{
-						{"overview.webp", "Обзор: общий риск и что исправить первым", 1440, 900},
-						{"graph.webp", "Холст: каждый хост со своими портами, сервисами и проблемами", 1440, 900},
-						{"finding.webp", "Находка с доказательством и способом исправления", 1440, 900},
-						{"attack-path.webp", "Путь атаки от домена до проблемы", 1440, 900},
+						{"demo.gif", "Обзор, находки, холст и таблица на встроенных демо-данных", 960, 600},
+						{"overview.webp", "Обзор: общий риск и что исправить первым", 1280, 800},
+						{"graph.webp", "Холст: каждый хост со своими портами, сервисами и проблемами", 1280, 800},
+						{"finding.webp", "Находка с доказательством и способом исправления", 1280, 800},
+						{"table.webp", "Таблица всех найденных объектов", 1280, 800},
 					},
 				},
 				{
 					Slug:    "google-dorker",
-					Lines:   []string{"python3 main.py -d example.com", "site:example.com inurl:admin", "site:example.com filetype:sql", "site:example.com intitle:\"index of\""},
 					Name:    "Google Dorker",
 					Tagline: "Пассивная OSINT-разведка: один домен — десятки готовых Google dork-запросов",
 					Summary: "Вводите домен и получаете 40+ готовых дорков в 11 категориях с уровнем риска и HTML-отчётом. К самой цели не уходит ни одного запроса.",
@@ -87,10 +100,16 @@ func projectGroups() []ProjectGroup {
 						{"База", "11 категорий, 40+ дорков"},
 						{"Отчёты", "HTML, TXT, JSON"},
 					},
+					Shots: []Shot{
+						{"report.gif", "HTML-отчёт: поиск, фильтры по риску и готовые ссылки", 900, 660},
+						{"report.webp", "Отчёт по example.com: 43 дорка в 11 категориях", 900, 660},
+						{"filter.webp", "Фильтрация дорков в отчёте", 900, 660},
+						{"term.gif", "Запуск в терминале: от домена до отчёта", 900, 650},
+						{"terminal.webp", "Итог работы и сохранённые файлы", 960, 694},
+					},
 				},
 				{
 					Slug:    "secgram",
-					Lines:   []string{"ссылки: гомоглифы, редиректы, фишинг", "файлы: APK, PDF, PE, ZIP, VBA", "IOC: STIX 2.1, MISP, TheHive", "журнал: AES-256-GCM"},
 					Name:    "SecGram",
 					Tagline: "Клиент Telegram с инструментами безопасности для SOC, CERT и обычных пользователей",
 					Summary: "Форк Telegram Desktop: проверка ссылок и файлов, извлечение IOC, экспорт доказательств, защита аккаунта и приватность — прямо в мессенджере.",
@@ -104,10 +123,14 @@ func projectGroups() []ProjectGroup {
 						{"Экспорт IOC", "JSON, CSV, STIX 2.1, MISP, TheHive"},
 						{"Лицензия", "GPLv3 с исключением OpenSSL"},
 					},
+					Shots: []Shot{
+						{"demo.gif", "Запуск SecGram: вход и настройки. Инструменты безопасности открываются после входа в аккаунт", 900, 562},
+						{"settings.webp", "Настройки до входа: язык, соединение, масштаб и темы", 1280, 800},
+						{"login.webp", "Вход по номеру телефона", 1280, 800},
+					},
 				},
 				{
 					Slug:    "secgram-android",
-					Lines:   []string{"uz.secgram.app", "основа: Telegram для Android 13.1.1", "сборка: GitHub Actions, подписанный APK"},
 					Name:    "SecGram для Android",
 					Tagline: "Мобильная версия SecGram на основе Telegram для Android",
 					Summary: "Ставится рядом с официальным Telegram под своим идентификатором. База и подписанная сборка готовы, функции безопасности переносятся с десктопа.",
@@ -120,6 +143,13 @@ func projectGroups() []ProjectGroup {
 						{"Релиз", "v1.0.3: универсальный APK"},
 						{"Статус", "В разработке"},
 						{"Лицензия", "GPLv2"},
+					},
+					Card: "card.webp",
+					Shots: []Shot{
+						{"demo.gif", "Запуск приложения и ночная тема", 360, 740},
+						{"drawer.webp", "SecGram под своим именем и значком", 720, 1480},
+						{"intro-dark.webp", "Стартовый экран, ночная тема", 720, 1480},
+						{"login.webp", "Вход по номеру телефона", 720, 1480},
 					},
 				},
 				{
@@ -139,9 +169,11 @@ func projectGroups() []ProjectGroup {
 						{"Лицензия", "MIT"},
 					},
 					Shots: []Shot{
-						{"demo.gif", "Работа с меню, снято с реальной загрузки ISO", 720, 400},
-						{"03-browser.png", "Проводник: копирование файлов на USB", 720, 400},
-						{"04-protect.png", "Проверка LUKS, Secure Boot и TPM", 720, 400},
+						{"demo.gif", "Сброс пароля Linux: запись с загруженного ISO в виртуальной машине", 1024, 600},
+						{"menu.webp", "Главное меню сразу показывает найденные системы", 1024, 600},
+						{"disks.webp", "Диски и разделы: опасные действия выделены красным", 1024, 600},
+						{"forensics.webp", "Раздел форензики", 1024, 600},
+						{"done.webp", "Пароль сброшен, резервная копия shadow сохранена", 1024, 600},
 					},
 				},
 			},
@@ -165,10 +197,11 @@ func projectGroups() []ProjectGroup {
 						{"Лицензия", "Пока не выбрана"},
 					},
 					Shots: []Shot{
-						{"01-several-windows.webp", "Несколько окон в 3D-мире", 1280, 720},
-						{"02-walking-up-to-a-window.webp", "Подход к окну терминала", 1280, 720},
-						{"03-close-up-readable.webp", "Вблизи текст чёткий: пиксель в пиксель", 1280, 720},
-						{"07-desert-town.webp", "Мир по умолчанию — пустынный город", 1280, 720},
+						{"demo.gif", "Прогулка к окнам, работа в терминале и режим «сидя»", 800, 450},
+						{"windows.webp", "Несколько живых окон в 3D-мире", 1280, 720},
+						{"typing.webp", "Работа в окне: текст чёткий, пиксель в пиксель", 1280, 720},
+						{"settings.webp", "Настройки мира, окон и управления", 1280, 720},
+						{"keys.webp", "Справка по клавишам", 1280, 720},
 					},
 				},
 				{
@@ -186,13 +219,20 @@ func projectGroups() []ProjectGroup {
 						{"Релиз", "v0.1.3: x86_64 и aarch64"},
 						{"Лицензия", "MIT"},
 					},
+					Card: "card.webp",
 					Shots: []Shot{
-						{"preview.webp", "Экран блокировки, главная и терминал в Telegram", 1920, 1305},
+						{"demo.gif", "От ввода PIN до терминала и файлов", 400, 820},
+						{"lock.webp", "Экран блокировки с PIN", 600, 1230},
+						{"home.webp", "Главная: состояние компьютера", 600, 1230},
+						{"screen.webp", "Экран и удалённое управление", 600, 1230},
+						{"terminal.webp", "Терминал в телефоне", 600, 1230},
+						{"files.webp", "Файлы", 600, 1230},
+						{"more.webp", "Остальные разделы", 600, 1230},
+						{"security.webp", "Безопасность и открытые панели", 600, 1230},
 					},
 				},
 				{
 					Slug:    "omaremote-omarchy-plugin",
-					Lines:   []string{"удалённый доступ: вкл / выкл", "активные сессии и PIN", "проверка релиза по SHA-256", "кнопка паники"},
 					Name:    "Omaremote: виджет для Omarchy",
 					Tagline: "Пульт управления Omaremote в панели рабочего стола",
 					Summary: "Настраивает бота, включает и выключает удалённый доступ, показывает, кто подключён, и даёт кнопку паники. Есть в каталоге плагинов Omarchy.",
@@ -204,10 +244,14 @@ func projectGroups() []ProjectGroup {
 						{"Система", "Omarchy, x86_64 и aarch64"},
 						{"Лицензия", "MIT"},
 					},
+					Shots: []Shot{
+						{"demo.gif", "Выключение и включение доступа, удаление и установка PIN", 720, 768},
+						{"panel.webp", "Панель виджета в баре", 1280, 960},
+						{"confirm.webp", "Удаление PIN требует второго нажатия", 1280, 960},
+					},
 				},
 				{
 					Slug:    "ytamp",
-					Lines:   []string{"ytamp the weeknd starboy", "█ █ ▇ █ ▆ █ █ ▅ ▇ █ ▆ ▄ ▅ ▆ ▃ ▄ ▂", "1:42 ━━━━━━━━━━●━━━━━━━━━━ 3:50"},
 					Name:    "ytamp",
 					Tagline: "Музыкальный плеер YouTube для терминала",
 					Summary: "Поиск, плейлисты, бесконечное радио, синхронный текст песен и настоящий спектр звука в одном TUI.",
@@ -219,6 +263,13 @@ func projectGroups() []ProjectGroup {
 						{"Зависимости", "mpv, yt-dlp"},
 						{"Тесты", "40+ сценариев, fuzz, интеграция с mpv"},
 						{"Лицензия", "MIT"},
+					},
+					Shots: []Shot{
+						{"demo.gif", "Поиск, воспроизведение, очередь и смена темы", 900, 606},
+						{"playing.webp", "Результаты поиска и спектр играющего трека", 1032, 694},
+						{"queue.webp", "Очередь", 1032, 694},
+						{"start.webp", "Первый запуск", 1032, 694},
+						{"help.webp", "Справка по клавишам", 1032, 694},
 					},
 				},
 			},
