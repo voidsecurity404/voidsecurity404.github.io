@@ -73,7 +73,10 @@ func projectGroups() []ProjectGroup {
 					Summary: "Сеть из 7 устройств в Docker/Podman, которую атакуешь изнутри. Сегментация (DMZ + изолированный внутренний сегмент), реалистичные уязвимости и единая цепочка: разведка → утечка конфига и взлом хеша → RCE на роутере → пивотинг → IDOR и path traversal → кража учёток → RCE на IP-камере.",
 					Tags:    []string{"Docker", "Flask", "Network Pivoting", "RCE", "IDOR"},
 					Repo:    gh + "red-team-lab",
-					Lines:   []string{"DMZ + изолированный сегмент", "утечка конфига → взлом хеша → RCE", "пивотинг → IDOR → path traversal", "RCE на IP-камере → флаг"},
+					Shots: []Shot{
+						{"network.webp", "Карта сети: два сегмента, устройства и путь атаки", 1600, 1060},
+						{"killchain.webp", "Цепочка атаки по шагам: от разведки до захвата камеры", 1600, 600},
+					},
 					Facts: []Fact{
 						{"Тип", "Уязвимая сеть-полигон"},
 						{"Платформа", "Docker Compose / rootless Podman"},
