@@ -67,6 +67,24 @@ func projectGroups() []ProjectGroup {
 			Icon:  "target",
 			Projects: []Project{
 				{
+					Slug:    "red-team-lab",
+					Name:    "Red Teamer Labs",
+					Tagline: "Намеренно уязвимая сеть-полигон: полная цепочка атаки от разведки до захвата на своей машине",
+					Summary: "Сеть из 7 устройств в Docker/Podman, которую атакуешь изнутри. Сегментация (DMZ + изолированный внутренний сегмент), реалистичные уязвимости и единая цепочка: разведка → утечка конфига и взлом хеша → RCE на роутере → пивотинг → IDOR и path traversal → кража учёток → RCE на IP-камере.",
+					Tags:    []string{"Docker", "Flask", "Network Pivoting", "RCE", "IDOR"},
+					Repo:    gh + "red-team-lab",
+					Lines:   []string{"DMZ + изолированный сегмент", "утечка конфига → взлом хеша → RCE", "пивотинг → IDOR → path traversal", "RCE на IP-камере → флаг"},
+					Facts: []Fact{
+						{"Тип", "Уязвимая сеть-полигон"},
+						{"Платформа", "Docker Compose / rootless Podman"},
+						{"Устройства", "7 контейнеров, 2 сегмента сети"},
+						{"Сервисы", "Flask, Samba, DVWA, mediamtx + ffmpeg"},
+						{"Цепочка", "recon → crack → RCE → pivot → loot"},
+						{"Назначение", "Обучение, только авторизованно"},
+						{"Лицензия", "MIT"},
+					},
+				},
+				{
 					Slug:    "attackcanvas",
 					Name:    "AttackCanvas",
 					Tagline: "Карта внешней поверхности атаки: разведка, проверка уязвимостей и план исправления",
